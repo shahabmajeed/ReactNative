@@ -9,7 +9,7 @@ import GuestOnly from '../../components/auth/GuestOnly'
 const _layout = () => {
 
   const {user} = useUser()
-  console.log(user)
+  console.log("layout (Auth): User",user)
   return (
     <GuestOnly>
 

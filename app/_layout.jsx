@@ -4,6 +4,7 @@ import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { useFonts } from "expo-font";
 import { UserProvider } from '../contexts/UserContext';
+import { BlogsProvider } from '../contexts/BlogsContext';
 
 
 const _layout = () => {
@@ -14,17 +15,19 @@ const _layout = () => {
   });
   return (
     <UserProvider>
-    <StatusBar style="auto" backgroundColor="#000" />
-    <Stack screenOptions={{
-        headerStyle: {backgroundColor: "#2e569b"},
-        headerTintColor: "#fff",
-        headerBackButtonDisplayMode: "generic"
-    }}>
-        <Stack.Screen name='index' options={{title: 'Home', headerShown: false}}/>
-        <Stack.Screen name='(auth)' options={{headerShown: false }}/>
-        <Stack.Screen name='(dashboard)' options={{headerShown: false }}/>
-        <Stack.Screen name='about' options={{title: 'About Us'}}/>
-    </Stack>
+      <BlogsProvider>
+        <StatusBar style="auto" backgroundColor="#000" />
+        <Stack screenOptions={{
+            headerStyle: {backgroundColor: "#2e569b"},
+            headerTintColor: "#fff",
+            headerBackButtonDisplayMode: "generic"
+        }}>
+            <Stack.Screen name='index' options={{title: 'Home', headerShown: false}}/>
+            <Stack.Screen name='(auth)' options={{headerShown: false }}/>
+            <Stack.Screen name='(dashboard)' options={{headerShown: false }}/>
+            <Stack.Screen name='about' options={{title: 'About Us'}}/>
+        </Stack>
+      </BlogsProvider>
     </UserProvider>
   )
 }
